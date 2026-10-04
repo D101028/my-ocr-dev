@@ -12,5 +12,6 @@ GTTS_DEFAULT_LANG: null
 
 # LaTeX OCR server config
 # LATEX_OCR_SERVER_API: the host of latex ocr server (default: http://localhost:5000/texify)
+# PANDOC_PATH: the path to pandoc.exe (default: pandoc)
 LATEX_OCR_SERVER_API: http://localhost:5000/texify
-
+PANDOC_PATH: null

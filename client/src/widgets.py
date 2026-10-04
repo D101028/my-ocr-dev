@@ -263,6 +263,9 @@ class ResultWindow(QWidget):
 <html>
 <head>
 <style>
+  body {
+    background-color: #1a1a1a;
+  }
   /* The container for the loader */
   .loader-container {
     display: flex;

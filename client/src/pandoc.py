@@ -8,7 +8,7 @@ def md_to_html(raw_md: str) -> str:
     with open(os.path.join(Config.WORKING_DIR, md_path), mode="w", encoding="utf8") as fp:
         fp.write(raw_md)
     p = Popen(
-        ["pandoc", md_path, "-s", "--mathjax"], 
+        [Config.PANDOC_PATH, md_path, "-s", "--math-method=mathjax"], 
         cwd=Config.WORKING_DIR, 
         stdout=PIPE, 
         stderr=PIPE, 

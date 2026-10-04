@@ -40,6 +40,9 @@ class Config:
     LATEX_OCR_SERVER_API = config.get("LATEX_OCR_SERVER_API")
     if LATEX_OCR_SERVER_API is None:
         LATEX_OCR_SERVER_API = "http://localhost:5000/texify"
+    PANDOC_PATH = config.get("PANDOC_PATH")
+    if PANDOC_PATH is None:
+        PANDOC_PATH = "pandoc"
 
     @classmethod
     def delete_tmp_files(cls):
