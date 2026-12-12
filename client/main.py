@@ -38,8 +38,8 @@ def main():
                 win.worker.kill()
                 win.worker.wait()
         
-        print("Cleaning up temporary files...")
-        Config.delete_tmp_files()
+        # print("Cleaning up temporary files...")
+        # Config.delete_tmp_files()
         sys.exit(exit_code)
 
 if __name__ == "__main__":

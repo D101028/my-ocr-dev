@@ -1,6 +1,7 @@
+import atexit
 import argparse
 import os
-import shutil
+import tempfile
 import yaml
 from typing import Literal
 
@@ -17,14 +18,17 @@ with open(CONFIG_YAML, mode = "r", encoding="utf-8") as fp:
     config = yaml.load(fp, Loader=yaml.FullLoader)
 
 class Config:
-    TMP_SAVING_PATH = config.get("TMP_SAVING_PATH")
-    if TMP_SAVING_PATH is None:
-        TMP_SAVING_PATH = f"./out"
-    if not os.path.isdir(TMP_SAVING_PATH):
-        os.mkdir(TMP_SAVING_PATH)
-    WORKING_DIR = os.path.join(TMP_SAVING_PATH, os.urandom(8).hex())
-    if not os.path.isdir(WORKING_DIR):
-        os.mkdir(WORKING_DIR)
+    # TMP_SAVING_PATH = config.get("TMP_SAVING_PATH")
+    # if TMP_SAVING_PATH is None:
+    #     TMP_SAVING_PATH = f"./out"
+    # if not os.path.isdir(TMP_SAVING_PATH):
+    #     os.mkdir(TMP_SAVING_PATH)
+    # WORKING_DIR = os.path.join(TMP_SAVING_PATH, os.urandom(8).hex())
+    # if not os.path.isdir(WORKING_DIR):
+    #     os.mkdir(WORKING_DIR)
+    tmpdir = tempfile.TemporaryDirectory()
+    atexit.register(tmpdir.cleanup)
+    WORKING_DIR = tmpdir.name
 
     LOADING_GIF = "./loading.gif"
     if not os.path.isfile(LOADING_GIF):
@@ -44,7 +48,7 @@ class Config:
     if PANDOC_PATH is None:
         PANDOC_PATH = "pandoc"
 
-    @classmethod
-    def delete_tmp_files(cls):
-        if os.path.isdir(cls.WORKING_DIR):
-            shutil.rmtree(cls.WORKING_DIR)
+    # @classmethod
+    # def delete_tmp_files(cls):
+    #     if os.path.isdir(cls.WORKING_DIR):
+    #         shutil.rmtree(cls.WORKING_DIR)
