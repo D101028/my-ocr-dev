@@ -1,8 +1,5 @@
 DEBUG: false
 
-# A folder for saving intermediate files temperory (default: ./out)
-TMP_SAVING_PATH: null
-
 # Standard OCR server config
 # OCR_SERVER_API: the host of ocr server (default: http://localhost:5000/ocr)
 # GTTS_DEFAULT_LANG: the lang that are selected in default (default: ja); 
